@@ -1,59 +1,36 @@
-"""
-Task 2: Simple Calculator
-Prompts for two numbers and an operation, then displays the result.
-"""
+print("= = = = = = SIMPLE CALCULATOR = = = = = =")
 
-OPERATIONS = {
-    "1": ("+", "Addition", lambda a, b: a + b),
-    "2": ("-", "Subtraction", lambda a, b: a - b),
-    "3": ("*", "Multiplication", lambda a, b: a * b),
-    "4": ("/", "Division", lambda a, b: a / b),
-}
+while True:
+    a = float(input("Enter the first number:"))
+    b = float(input("Enter the second number:"))
 
+    print("1. +")
+    print("2. -")
+    print("3. *")
+    print("4. /")
+    
+    operator = input("Choose you operator between (1-4):")
+    
+    if (operator=='+'):
+        print("Result:", a+b)
 
-def get_number(prompt):
-    """Keep asking until the user enters a valid number."""
-    while True:
-        try:
-            return float(input(prompt))
-        except ValueError:
-            print("That is not a valid number. Please try again.")
+    elif (operator == '-'):
+        print("Result:", a-b)
 
+    elif (operator == '*'):
+        print("Result:", a*b)
 
-def format_number(value):
-    """Show whole numbers without a trailing .0 (e.g. 5.0 -> 5)."""
-    return f"{value:.10g}"
-
-
-def main():
-    print("=========== SIMPLE CALCULATOR ===========")
-
-    while True:
-        first = get_number("\nEnter the first number: ")
-        second = get_number("Enter the second number: ")
-
-        print("\nChoose an operation:")
-        for key, (symbol, name, _) in OPERATIONS.items():
-            print(f"  {key}. {name} ({symbol})")
-
-        choice = input("Enter your choice (1-4): ").strip()
-
-        if choice not in OPERATIONS:
-            print("Invalid operation choice. Please start again.")
+    elif (operator == '/'):
+        if b!=0:
+            print("Result:", a/b)
         else:
-            symbol, name, operation = OPERATIONS[choice]
+            print("Cannot divide by 0")
 
-            if choice == "4" and second == 0:
-                print("Error: Division by zero is not allowed.")
-            else:
-                result = operation(first, second)
-                print(f"\nResult: {format_number(first)} {symbol} {format_number(second)} = {format_number(result)}")
+    else:
+        print("invalid operator")
 
-        again = input("\nDo you want to calculate again? (y/n): ").strip().lower()
-        if again != "y":
-            print("Thank you for using the calculator. Goodbye!")
-            break
+    choice = input("Do you want to make another calculations or not (yes/no)?")
 
-
-if __name__ == "__main__":
-    main()
+    if choice.lower() !='yes':
+        print("Thanks for using the calculator 🌞")
+        break
